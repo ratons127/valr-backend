@@ -1,0 +1,53 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: ["main"]   
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v0.1.9
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_PRIVATE_KEY }}
+          port: 22
+          script: |
+            cd /root/backend/rongever
+
+            echo "Pulling latest code..."
+            git stash
+            git pull origin main
+
+            echo "Activating virtualenv..."
+            cd ..
+            source venv/bin/activate
+            cd rongever
+
+            echo "Installing dependencies..."
+            pip install -r requirements.txt --upgrade
+
+            echo "Running migrations..."
+            python manage.py migrate --noinput
+
+            echo "Collecting static..."
+            python manage.py collectstatic --noinput
+
+            echo "Restarting Uvicorn services..."
+            sudo systemctl restart uvicorn-8000
+            sudo systemctl restart uvicorn-8001
+            sudo systemctl restart uvicorn-8002
+
+            echo "Restarting Nginx..."
+            sudo systemctl restart nginx
+
+            echo "Deployment Completed!"
+
+

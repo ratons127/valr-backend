@@ -1,0 +1,119 @@
+# Python
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv
+.venv2
+.venv3
+venv/
+venv
+
+# Environment variables - CRITICAL FOR SECURITY
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Database
+*.db
+*.sqlite3
+*.sqlite
+*.mdb
+*.accdb
+*.sql
+*.bak
+
+# Logs
+*.log
+form_generation.log
+notifications.log
+
+# Media & Static files
+media/
+staticfiles/
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+~*
+
+# Django
+local_settings.py
+/htmlcov/
+.coverage
+.pytest_cache/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Firebase - Service Account Keys (SENSITIVE)
+valr-61179-firebase-adminsdk-fbsvc-d52af60008.json
+firebase_requirements.txt
+
+# AWS (SENSITIVE)
+.aws/
+aws_credentials.txt
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Data files
+data_backup.json
+temp_frontend_data.json
+filled_template.json
+raw_response.txt
+raw_response_.txt
+
+# Sensitive files
+*.pem
+*.key
+*.crt
+secrets.json
+.credentials
+
+# IDE settings
+.vscode/settings.json
+.vscode/launch.json
+.env

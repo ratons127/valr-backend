@@ -1,0 +1,51 @@
+services:
+  web:
+    build: .
+    container_name: rongever-web
+    env_file: [.env]
+    environment:
+      DJANGO_SETTINGS_MODULE: rongever.settings
+      PYTHONUNBUFFERED: "1"
+    command: >
+      bash -lc "python manage.py migrate &&
+      python manage.py collectstatic --noinput &&
+      gunicorn rongever.asgi:application -k uvicorn.workers.UvicornWorker -b 0.0.0.0:5000 --timeout 600"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
+      - ./valr-61179-firebase-adminsdk-fbsvc-d52af60008.json:/app/valr-61179-firebase-adminsdk-fbsvc-d52af60008.json:ro
+    restart: unless-stopped
+
+  celery:
+    build: .
+    container_name: rongever-celery
+    env_file: [.env]
+    environment:
+      DJANGO_SETTINGS_MODULE: rongever.settings
+      PYTHONUNBUFFERED: "1"
+      CELERY_BROKER_URL: "redis://:B.d$X-6EU2Oeb9l/s!j*Yxh(I>VAzO54@172.31.21.10:6379/0"
+      CELERY_RESULT_BACKEND: "redis://:B.d$X-6EU2Oeb9l/s!j*Yxh(I>VAzO54@172.31.21.10:6379/1"
+    command: celery -A rongever worker -l info
+    volumes:
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
+      - ./valr-61179-firebase-adminsdk-fbsvc-d52af60008.json:/app/valr-61179-firebase-adminsdk-fbsvc-d52af60008.json:ro
+    restart: unless-stopped
+
+  celery_beat:
+    build: .
+    container_name: rongever-celery-beat
+    env_file: [.env]
+    environment:
+      DJANGO_SETTINGS_MODULE: rongever.settings
+      PYTHONUNBUFFERED: "1"
+      CELERY_BROKER_URL: "redis://:B.d$X-6EU2Oeb9l/s!j*Yxh(I>VAzO54@172.31.21.10:6379/0"
+      CELERY_RESULT_BACKEND: "redis://:B.d$X-6EU2Oeb9l/s!j*Yxh(I>VAzO54@172.31.21.10:6379/1"
+    command: celery -A rongever beat -l info
+    volumes:
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
+      - ./valr-61179-firebase-adminsdk-fbsvc-d52af60008.json:/app/valr-61179-firebase-adminsdk-fbsvc-d52af60008.json:ro
+    restart: unless-stopped
